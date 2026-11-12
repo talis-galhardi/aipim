@@ -22,6 +22,18 @@ Each spec carries a `status: stable` or `status: beta` field (`docs/en/component
 - A component can carry a specific open item beyond "new," such as a manual screen-reader pass not yet done (see `ROADMAP.md`). That item has to close before the component promotes, even after it has shipped once without it.
 - `docs/en/verification.md`, "Known limits," lists what the automated suite does not cover (real screen readers, the Safari app itself, real Windows high contrast). That line applies to stable and beta components alike; it is not what tells them apart.
 
+## [1.1.1] - 2026-11-12
+
+### Added
+
+- Unit tests for the Brazilian field's masks and checks (`components/web/aipim-br.test.js`), run with Node's built-in test runner: `npm test`. CPF, CNPJ (with letters), CEP, phone, date and money. CI runs them in a new `unit` job.
+- `brand/symbol.svg`, the Symbol drawing exported from the Masters da marca page in Figma, now used as the Storybook's favicon (`.storybook/public/favicon.svg`, wired through `managerHead`).
+- `tools/build_og.py`: renders the Storybook's `og-image.png` (the link-preview card for LinkedIn, Slack, WhatsApp) as HTML from `brand/symbol.svg` and the color and type tokens, screenshotted with Playwright. Wired into `tools/check.py` as a generated-file check, same as the other `build_*.py` outputs.
+
+### Fixed
+
+- Figma: the Opening component's Jump to card had a fixed 4-row template, already full on Padronagens and short two rows on Telas de exemplo. A 5th Link row, with its own `Show link 5` property, closes both gaps.
+
 ## [1.1.0] - 2026-11-10
 
 ### Added

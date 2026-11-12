@@ -8,6 +8,14 @@ Each version of Aipim that has shipped, newest first, in a few lines. Every chan
 
 A component in beta can still change its markup in a minor version. A stable one changes only in a major version, and the CHANGELOG says how to move.
 
+## 1.1.1 · 2026-11-12
+
+A patch: a test suite for the Brazilian field, brand files for the Storybook, and a Figma fix.
+
+- **Tests:** `components/web/aipim-br.test.js` covers the Brazilian field's masks and checks (CPF, CNPJ, CEP, phone, date, money), run with `npm test` and in CI.
+- **Brand:** the Storybook now has its own favicon and a link-preview image (`og-image.png`), both built from the Symbol in the Figma file.
+- **Figma:** the Opening component's Jump to card gained a 5th row, closing two "Ir para" boxes that were missing an entry.
+
 ## 1.1.0 · 2026-11-10
 
 Seven components in beta, the theme builder, and a Figma plugin to apply a theme.

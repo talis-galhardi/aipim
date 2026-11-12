@@ -4,8 +4,9 @@ call this script.
 
     python3 tools/check.py      # or: npm run check
 
-Each check runs even when one before it fails, and the summary says which failed. They need only Python, and Node
-for the theme builder. The checks in a browser are separate: npm run check:browser.
+Each check runs even when one before it fails, and the summary says which failed. They need only Python, Node
+for the theme builder, and Playwright with Chromium for the og:image (already needed by the checks in a browser
+below, which are separate: npm run check:browser).
 """
 import subprocess
 import sys
@@ -17,6 +18,7 @@ CHECKS = [
     ('the theme builder gives the same colors as the tokens', 'verify_theme_builder.py'),
     ('the colors in the specs come from the tokens', 'build_specs.py --check'),
     ('the CSS bundle and the icons of the gallery and the theme builder', 'build_web.py --check'),
+    ('the og:image matches the brand symbol and the tokens', 'build_og.py --check'),
     ('the AI files and the lists of components', 'build_ai.py --check'),
     ('the six tutorials', 'build_tutorials.py --check'),
     ('the numbers in the docs (components, icons, checks, version)', 'check_facts.py'),

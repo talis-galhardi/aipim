@@ -2,7 +2,7 @@
 
 What goes into each version of Aipim, the 29 requirements with the status of each one, and what is still open. Use it as the checklist before a release. The short version is in the [README](README.md#roadmap); the history of what already shipped is in the [CHANGELOG](CHANGELOG.md).
 
-Status as of 2026-11-10. This file used to be a page of the Figma file. It moved here so it has one source of truth, next to the code it describes.
+Status as of 2026-11-12. This file used to be a page of the Figma file. It moved here so it has one source of truth, next to the code it describes.
 
 ## Versions
 
@@ -10,7 +10,7 @@ Status as of 2026-11-10. This file used to be a page of the Figma file. It moved
 |---|---|---|
 | v0.1 | Done | The Figma file structure, the palette, the type and the generated tokens |
 | v1.0 | Done | Figma variables in light and dark and the components; tokens in CSS (the Compose and Swift files are generated, not yet tested in an app); the HTML and CSS components, checked in three browsers; the Storybook in Brazilian Portuguese and English; the npm package `aipim-ds`; the AI files (`llms.txt`, `llms-full.txt`, `AGENTS.md`); tutorials for designers, developers and AI agents; illustrations for the states of the interface, by Luiz Fukumoto; the project files (licenses, security policy, contributing guide, code of conduct) |
-| v1.1 | Done, released 2026-11-10 | Seven components in beta, in code and in Figma. The Brazilian field: CPF, CNPJ (with letters too), CEP, phone, dates as dd/mm/aaaa and amounts in reais, with masks and clear errors. The select and the combobox (for the state, the bank and the type of Pix key), and the date picker (the date field with a calendar, after the ARIA date picker dialog). The avatar, the list item and the accordion, first planned for v1.2. The theme builder ships here too. Still to do: the manual screen reader pass (R15), still open for every one of the seven, which keeps them in beta past the release |
+| v1.1 | Done, released 2026-11-12 | Seven components in beta, in code and in Figma. The Brazilian field: CPF, CNPJ (with letters too), CEP, phone, dates as dd/mm/aaaa and amounts in reais, with masks and clear errors. The select and the combobox (for the state, the bank and the type of Pix key), and the date picker (the date field with a calendar, after the ARIA date picker dialog). The avatar, the list item and the accordion, first planned for v1.2. The theme builder ships here too. Still to do: the manual screen reader pass (R15), still open for every one of the seven, which keeps them in beta past the release |
 | v1.2 | Planned | A Pix payment flow and a WhatsApp button; accessibility in the Brazilian context (LBI, eMAG, and Libras where it fits); Brazilian icons and more illustrations; work with Brazilian designers to replace the fonts and icons with theirs; complete flow patterns (moved from v1.0); illustrations that follow the theme colors; the Cobogó as SVG files, with the pattern palette in the tokens |
 | v1.5 | Later | MCP server, agent usage tests, the Claude skill (moved from v1.0), starters for Vite and Next (moved from v1.0). The theme builder was planned here and shipped early, in v1.1. |
 | v2.0 | If it gains traction | Native components (Compose and SwiftUI), more components and patterns, and the token names that break (see "Backlog for v2.0" under Open items) |
