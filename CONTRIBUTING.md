@@ -71,6 +71,10 @@ The same checks run on every pull request. To see your change in the documentati
 3. A story file in `stories/<group>/<name>.stories.js`, copied from another one: the three stories come from `stories/_stories.js`. Add its Default to `stories/_iconic.js` and its do and don't to `stories/_dodont.js`.
 4. Run `python3 tools/build_specs.py`, `python3 tools/build_web.py` and `python3 tools/build_ai.py`, then the checks above, and describe what you tested (keyboard, screen reader, zoom, light and dark) in the pull request.
 
+## Credit
+
+Every suggestion that gets into Aipim names the person who gave it: in the CHANGELOG.md entry of the change, and in ROADMAP.md while it is still planned. It counts wherever the suggestion came from, whether an issue, a pull request, a comment on LinkedIn or a message. Your name goes in only with your consent, and you can ask to leave it out or take it away at any time.
+
 ## Pull requests
 
 - One change per pull request, with the reason in the description. The template has the checklist.

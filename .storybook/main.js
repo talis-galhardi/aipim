@@ -32,6 +32,7 @@ const SHARE = PT
       alt: 'Aipim: a Brazilian, open design system',
     };
 const social = `
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="description" content="${SHARE.text}">
 <link rel="canonical" href="${SHARE.url}">
 <meta property="og:type" content="website">

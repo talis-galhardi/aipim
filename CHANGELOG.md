@@ -22,13 +22,25 @@ Each spec carries a `status: stable` or `status: beta` field (`docs/en/component
 - A component can carry a specific open item beyond "new," such as a manual screen-reader pass not yet done (see `ROADMAP.md`). That item has to close before the component promotes, even after it has shipped once without it.
 - `docs/en/verification.md`, "Known limits," lists what the automated suite does not cover (real screen readers, the Safari app itself, real Windows high contrast). That line applies to stable and beta components alike; it is not what tells them apart.
 
+## [1.1.1] - 2026-11-12
+
+### Added
+
+- Unit tests for the Brazilian field's masks and checks (`components/web/aipim-br.test.js`), run with Node's built-in test runner: `npm test`. CPF, CNPJ (with letters), CEP, phone, date and money. CI runs them in a new `unit` job.
+- `brand/symbol.svg`, the Symbol drawing exported from the Masters da marca page in Figma, now used as the Storybook's favicon (`.storybook/public/favicon.svg`, wired through `managerHead`).
+- `tools/build_og.py`: renders the Storybook's `og-image.png` (the link-preview card for LinkedIn, Slack, WhatsApp) as HTML from `brand/symbol.svg` and the color and type tokens, screenshotted with Playwright. Wired into `tools/check.py` as a generated-file check, same as the other `build_*.py` outputs. The check needs no browser: a screenshot differs byte for byte between Linux and macOS, so it compares a hash of the page's inputs with `.storybook/og-image.sha256`, written next to the image.
+
+### Fixed
+
+- Figma: the Opening component's Jump to card had a fixed 4-row template, already full on Padronagens and short two rows on Telas de exemplo. A 5th Link row, with its own `Show link 5` property, closes both gaps.
+
 ## [1.1.0] - 2026-11-10
 
 ### Added
 
 - Patterns: the Figma file has the Cobogó as 12 blocks and two walls (Barro and Athos), and `docs/en/patterns-and-ornament.md` now lists the Calçadão, not the hydraulic tile. The pattern family is moving to flat color.
 - `tools/check_storybook.py`, in `tools/check.py`: the rules that keep the Storybook from going back to problems it already had, one per problem. `.storybook/README.md` lists them.
-- Storybook: a Playground on Avatar, Badge, Button, Tag, Text field and Alert, where the controls build the component live and the markup they built sits under it as text to copy. The copy button turns into a check and says "Copied" for a moment.
+- Storybook: a Playground on Avatar, Badge, Button, Tag, Text field and Alert, where the controls build the component live and the markup they built sits under it as text to copy. The copy button turns into a check and says "Copied" for a moment. Suggested by [Christiano Benicio](https://www.linkedin.com/in/christianobenicio/) in his [feedback](https://lnkd.in/p/db_7HEtG) on LinkedIn.
 - Storybook: every component page is now in one scroll, without tabs (`.storybook/docs-scroll.js`): the facts and the import line, then the Playground (the Default story on a component without one), then every section of the spec in order, so Ctrl+F finds all of it, and an "On this page" list that follows the reading. On a phone the facts and the import line come after the Playground. The tabs stay on the Foundations pages. A tab or a section goes in the address through Storybook's `NAVIGATE_URL` event, with `replace`, so the Back button is for pages. `tools/verify_storybook.py` checks the address, the page in one scroll, the order on a phone and that every Storybook class `preview.css` reads is still on the pages, and `.storybook/README.md` lists what the look leans on ("What is not an API").
 - Storybook: the theme button left the toolbar and is now a switch with a moon and a sun in the top right corner of the stage of each component. It changes the theme of that component and nothing else, and the choice stays on the next pages (kept in the browser). The page follows the system. A component with no Playground now shows its Default story in the same stage, with its markup beside it and the same copy button, so the top of every component page has one shape. The stage and the code are two boxes, each with the same bar on top, a label (Preview, HTML) and its one action, so they line up at the top and at the bottom, and only the code scrolls. The code sits on the sunken background, there and in the import block.
 - Brazilian field (`docs/en/components/brazilian-field.md`, in beta): a text field with `data-aipim-format` for CPF, CNPJ, CEP, phone, dates as dd/mm/aaaa and amounts in reais. `components/web/aipim.js` writes the mask while you type (the caret stays after the character typed, and Backspace on a dot or a dash deletes the digit before it) and checks the value when you leave the field: both check digits of the CPF and of the CNPJ, the CNPJ with letters given out since July 2026, an area code that exists, a mobile number with 9, a date that exists. The error goes in the helper text in Portuguese or English, after the nearest `lang`, and goes away as soon as the value is valid. `Aipim.br.format`, `check` and `clean` do the same as plain functions, for frameworks and servers. It uses the CSS of the text field. In Figma it is a component set made of Text field instances, with its page on Moléculas.

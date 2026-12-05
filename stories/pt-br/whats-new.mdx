@@ -8,6 +8,14 @@ Cada versão do Aipim que já saiu, da mais nova para a mais antiga, em poucas l
 
 Um componente em beta ainda pode mudar o markup numa versão minor. Um estável só muda numa versão major, e o CHANGELOG explica como migrar.
 
+## 1.1.1 · 2026-11-12
+
+Um patch: uma suíte de testes para o campo brasileiro, arquivos de marca para o Storybook e uma correção no Figma.
+
+- **Testes:** `components/web/aipim-br.test.js` cobre as máscaras e checagens do campo brasileiro (CPF, CNPJ, CEP, telefone, data, dinheiro), rodado com `npm test` e no CI.
+- **Marca:** o Storybook agora tem seu próprio favicon e uma imagem de preview de link (`og-image.png`), ambos construídos a partir do Símbolo no arquivo do Figma.
+- **Figma:** o Jump to card do componente Opening ganhou uma 5ª linha, fechando duas caixas de "Ir para" que estavam sem uma entrada.
+
 ## 1.1.0 · 2026-11-10
 
 Sete componentes em beta, o construtor de temas e um plugin do Figma para aplicar um tema.
@@ -33,4 +41,4 @@ A primeira versão estável, a base para construir.
 
 O gerador de tokens, os temas claro e escuro, a documentação em inglês e as licenças. Os dois patches testaram a forma de publicar o pacote no npm, sem mudar tokens nem componentes.
 
-{/* Translated from stories/en/whats-new.mdx, sha256 749cc4a28833 */}
+{/* Translated from stories/en/whats-new.mdx, sha256 f466559b5191 */}

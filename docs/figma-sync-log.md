@@ -22,6 +22,21 @@ What Figma has and the repository does not, on purpose: the brand masters (patte
 
 Most recent first. Each entry says the commit, what changed in Figma and what is still known to be different.
 
+### 2026-11-12 · The two missing "Ir para" entries, and a 5th slot added to Opening
+
+Repository: the branch `maintenance-sweep-2026-10-30`. Phase 3 of `CURRENT-INITIATIVE.md` closed the gap the 2026-11-03 entry below left open: "Telas de exemplo" and the Padronagens list said nothing about the Hero band or the new "Doze blocos, duas paredes" band in their "Ir para" boxes. The planned Figma "Notas de versão" page was dropped instead of built: this file already says a Figma changelog page was removed on purpose (a hand copy goes stale), and the Storybook's What's new page covers it.
+
+Changed in Figma:
+
+- Kit de documentação, the Opening component (`749:36448`): its Jump to card had a fixed 4-row template (Link row 1-4), already full on Padronagens and short two rows (deleted as overrides, not just hidden) on Telas de exemplo. Added a 5th Link row (`1821:1260`) with a `Show link 5` boolean property, matching the existing `Show link 3`/`Show link 4` pattern.
+- The new property's default was `true`, which exposed the 5th row (with its cloned placeholder text) on every one of the 15 Opening instances across the file, not only the two intended ones. Set `Show link 5` to `false` on the 13 instances that should not have it: Sobre e marca, Sua marca no Aipim, Cor, Tipografia, Espaço e layout (both), Forma e elevação (both), Movimento e toque (both), Ícones e ilustrações (two of its three), Visão geral dos componentes.
+- Telas de exemplo (`749:36964`): the 5th row now reads "A capa com padronagem" / "A parede de ladrilhos, o título e o botão", linking to the Hero band (`1754:2360`).
+- Padronagens, inside Ícones e ilustrações (`749:39940`): the 5th row now reads "Doze blocos, duas paredes" / "Os doze blocos do cobogó, e as paredes Barro e Athos", linking to the cobogó band (`1755:5337`).
+
+Checked: a screenshot of Cor (one of the 13) confirms its Jump to card is back to exactly its prior 4 rows, and screenshots of both target pages show the new row with real content, not the placeholder.
+
+Still different, on purpose: none opened by this pass. The default on `Show link 5` stays `true` at the component level (matching `Show link 3`/`Show link 4`'s own default); any future new Opening instance will need the same explicit `false` unless it also wants a 5th link.
+
 ### 2026-11-03 · The Cobogó in the system, and the Calçadão in the docs
 
 Repository: the branch `maintenance-sweep-2026-10-30`, commit `f8016ba`. Talis decided: the Hydraulic tile is gone and the Calçadão takes its place, the family of patterns goes flat, and the walls with the full palette are brand applications. `docs/en/patterns-and-ornament.md` was rewritten to match the file, and the Calçadão's job and reference come from the Padronagens page.
