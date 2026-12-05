@@ -28,7 +28,7 @@ Each spec carries a `status: stable` or `status: beta` field (`docs/en/component
 
 - Unit tests for the Brazilian field's masks and checks (`components/web/aipim-br.test.js`), run with Node's built-in test runner: `npm test`. CPF, CNPJ (with letters), CEP, phone, date and money. CI runs them in a new `unit` job.
 - `brand/symbol.svg`, the Symbol drawing exported from the Masters da marca page in Figma, now used as the Storybook's favicon (`.storybook/public/favicon.svg`, wired through `managerHead`).
-- `tools/build_og.py`: renders the Storybook's `og-image.png` (the link-preview card for LinkedIn, Slack, WhatsApp) as HTML from `brand/symbol.svg` and the color and type tokens, screenshotted with Playwright. Wired into `tools/check.py` as a generated-file check, same as the other `build_*.py` outputs.
+- `tools/build_og.py`: renders the Storybook's `og-image.png` (the link-preview card for LinkedIn, Slack, WhatsApp) as HTML from `brand/symbol.svg` and the color and type tokens, screenshotted with Playwright. Wired into `tools/check.py` as a generated-file check, same as the other `build_*.py` outputs. The check needs no browser: a screenshot differs byte for byte between Linux and macOS, so it compares a hash of the page's inputs with `.storybook/og-image.sha256`, written next to the image.
 
 ### Fixed
 
