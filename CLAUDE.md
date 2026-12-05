@@ -14,6 +14,14 @@ How to work in this repository with Claude Code, on the desktop, on the web or o
 - Before a commit, run the checks in the "Verify" section of [AGENTS.md](AGENTS.md) that apply to the change.
 - Do not edit generated files (`tokens/build/*`, `tokens/tokens.json`, `llms.txt`, `llms-full.txt` and the others listed in AGENTS.md rule 11): change the source and run the generator.
 
+## Credit for suggestions
+
+Every suggestion that gets into Aipim credits the person who gave it (CONTRIBUTING.md, "Credit"). Decided by Talis on 2026-12-05.
+
+- When a change comes from someone's suggestion, name them in its CHANGELOG.md entry, and in ROADMAP.md while it is still planned, with a link to where they made it. The v2.0 backlog in ROADMAP.md, which credits Christiano Benicio, is the model.
+- The name goes in only after the person agrees. Until then, describe them without it ("a senior product designer on LinkedIn") and add them under "Promised to someone" in `~/Projects/internal/aipim/backlog.md`.
+- If you can't tell whether a change came from someone's suggestion, ask Talis before writing the entry.
+
 ## Language
 
 - No project-specific override here. The changelog follows the same rule as everything else.
